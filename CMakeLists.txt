@@ -11,6 +11,12 @@ FetchContent_Declare(JUCE
     GIT_SHALLOW ON)
 FetchContent_MakeAvailable(JUCE)
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Source/PluginProcessor.cpp")
+    set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+else()
+    set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
+
 juce_add_plugin(CristianPlugins
     COMPANY_NAME "CristianPlugins"
     PLUGIN_MANUFACTURER_CODE Crpl
@@ -25,10 +31,10 @@ juce_add_plugin(CristianPlugins
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 target_sources(CristianPlugins PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginProcessor.h
-    Source/PluginEditor.cpp
-    Source/PluginEditor.h)
+    ${SRC_DIR}/PluginProcessor.cpp
+    ${SRC_DIR}/PluginProcessor.h
+    ${SRC_DIR}/PluginEditor.cpp
+    ${SRC_DIR}/PluginEditor.h)
 
 target_compile_definitions(CristianPlugins PUBLIC
     JUCE_WEB_BROWSER=0
